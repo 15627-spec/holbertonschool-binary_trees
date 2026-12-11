@@ -1,6 +1,25 @@
 #include "binary_trees.h"
 
 /**
+ * tree_height - measures the height of a binary tree
+ * @tree: pointer to the root node of the tree
+ *
+ * Return: height of the tree, 0 if tree is NULL
+ */
+static size_t tree_height(const binary_tree_t *tree)
+{
+	size_t left, right;
+
+	if (tree == NULL)
+		return (0);
+	left = tree_height(tree->left);
+	right = tree_height(tree->right);
+	if (left > right)
+		return (left + 1);
+	return (right + 1);
+}
+
+/**
  * binary_tree_is_perfect - checks if a binary tree is perfect
  * @tree: pointer to the root node of the tree
  *
@@ -8,18 +27,14 @@
  */
 int binary_tree_is_perfect(const binary_tree_t *tree)
 {
-	/* TODO 1: base case, no tree */
 	if (tree == NULL)
 		return (0);
-	/* leaf: perfect */
 	if (tree->left == NULL && tree->right == NULL)
 		return (1);
-	/* TODO 2 */
-	if (binary_tree_is_full(tree) == 0)
+	if (tree->left == NULL || tree->right == NULL)
 		return (0);
-	if (binary_tree_balance(tree) != 0)
+	if (tree_height(tree->left) != tree_height(tree->right))
 		return (0);
-	/* TODO 3: both subtrees must be perfect too */
 	return (binary_tree_is_perfect(tree->left) &&
 		binary_tree_is_perfect(tree->right));
 }
