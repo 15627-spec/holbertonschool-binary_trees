@@ -18,9 +18,9 @@ static int height_nodes(const binary_tree_t *tree)
 	right = height_nodes(tree->right);
 	/* TODO 3: return the BIGGER side, plus the current node */
 	if(left > right)
-		return (left);
+		return (left + 1);
 	else
-		return (right);
+		return (right + 1);
 }
 
 /**
